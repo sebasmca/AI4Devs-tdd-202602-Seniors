@@ -15,7 +15,7 @@
 
 - Backend source: `backend/src/`
 - Frontend source: `frontend/src/`
-- Backend tests: e.g. `backend/tests/` or beside modules—**verify in tree**
+- **Backend unit tests (this repo):** consolidated in **`backend/src/tests/tests-iniciales.tests.ts`** — extend that file unless the project owner opts out.
 - Frontend tests: beside components or `__tests__`—**verify in tree**
 
 ### Files to inspect first

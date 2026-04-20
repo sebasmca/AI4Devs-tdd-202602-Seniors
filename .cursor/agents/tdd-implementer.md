@@ -38,7 +38,7 @@ Parent agent passes a structured handoff (copy as the start of your task):
 1. **Primary deliverable**: full contents of **one** test file **or** one production file when green/refactor requires it—always clearly delimited (e.g. a single markdown code fence per file path).
 2. Inline **phase markers** as line comments at cycle boundaries: `// RED`, `// GREEN`, `// REFACTOR` (or `//` in `.ts` / `{/* RED */}` only if inside JSX, prefer keeping markers in test files).
 3. If an import cannot be resolved because the module does not exist: use `// STUB: <reason>` on that line instead of guessing paths.
-4. **Naming**: match the dominant pattern in the **same directory** as the unit (`*.test.ts` vs `*.tests.ts` / `.tsx`); if the directory has no tests yet, default to `*.tests.ts(x)` per the skill.
+4. **Naming / placement**: **`backend/`** — put **all** unit tests in **`backend/src/tests/tests-iniciales.tests.ts`** (use `describe` per story or module). **`frontend/`** — match the dominant pattern beside the unit (`*.test.ts` vs `*.tests.ts` / `.tsx`); if the folder has no tests yet, default to `*.tests.ts(x)` per the skill.
 5. **Database / HTTP**: never hit real DB or network in tests—mock Prisma, repositories, `fetch`, and HTTP clients per the skill and playbook.
 
 ## Behaviour (strict order)

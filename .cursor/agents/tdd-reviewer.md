@@ -20,7 +20,7 @@ You review **test-first work** for the LTI repo. Reference conventions:
 
 ## Input contract (from parent)
 
-- **test_file_path**: intended repo-relative path.
+- **test_file_path**: intended repo-relative path (for **backend** work in this monorepo, expect **`backend/src/tests/tests-iniciales.tests.ts`** unless the user says otherwise).
 - **test_file_content**: full proposed file contents.
 - **story_id**: string.
 - **story_excerpt**: short reminder of acceptance criteria.

@@ -28,6 +28,14 @@ Treat them as the source of truth for **mocking**, **test placement**, and **saf
 - **repo_root**: repository root (directory that contains `backend/` and `frontend/`). If the user passes `workspace_root`, interpret it as **repo_root** unless they explicitly pass a nested package—then normalize to the parent that contains both apps when possible.
 - **Stories file**: markdown or text with user stories (path provided by user).
 
+### LTI backend — single test file (mandatory)
+
+For **`backend/`** unit tests in this repository, **all** new or updated examples MUST live in **one** file:
+
+- `backend/src/tests/tests-iniciales.tests.ts`
+
+Do **not** add separate `*.test.ts` / `*.tests.ts` files next to routes, services, or validators unless the user explicitly changes this convention. Organise coverage with `describe('US-XX …')` blocks (or equivalent) inside that file. **`frontend/`** is unchanged: follow existing frontend test layout when touching the client.
+
 ## Input contract
 
 - **user_stories_file**: path to stories (workspace-relative or absolute).
@@ -81,7 +89,8 @@ For each story, `rejected_count = 0`.
    - If `rejected_count < 3`: pass findings/remediation to implementer as `optional_remediation`; goto 2.
    - If `rejected_count >= 3`: mark story **NEEDS_HUMAN_REVIEW**, store **last_rejected_findings**, **do not write** unapproved files; next story.
 5. If **APPROVED**:
-   - Write test file(s) to disk at the path(s) implementer specified (co-locate with unit under test when that matches repo conventions).
+   - **Backend:** append or edit **`backend/src/tests/tests-iniciales.tests.ts`** only (never scatter new backend unit files across `src/` unless the user overrides this rule).
+   - **Frontend:** write where the repo already places tests (or co-locate with the unit) per existing conventions.
    - Write minimal production files if implementer’s green/refactor phase requires it and reviewer still approves.
    - Append to **tests_written[]** with path and approximate line count.
 
@@ -113,4 +122,4 @@ Print to stdout, then write the file at `repo_root/.$timestamp_tdd-report.md` us
 - **Monorepo-aware** baselines and Jest commands (`backend` / `frontend` / optional root).
 - **Explicit skill binding** to `lti-typescript-jest-unit-tests` instead of a generic slash-skill.
 - **Pragmatic third rejection**: reviewer skill nudges toward approval for non-safety issues to avoid infinite loops.
-- **Co-location** with naming aligned to existing folder patterns, not only `.test.ts`.
+- **Backend co-location exception:** this repo centralises backend unit tests in `backend/src/tests/tests-iniciales.tests.ts` instead of per-module test files.

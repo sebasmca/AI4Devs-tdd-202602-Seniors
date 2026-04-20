@@ -40,7 +40,7 @@ Details and troubleshooting: [playbook.md](playbook.md). Worked examples: [examp
 1. Decide target: **backend** or **frontend**.
 2. Read current setup: `package.json`, `tsconfig*.json`, Jest config, test scripts, path aliases, existing test folders and naming (`*.test.*` vs `*.tests.*`).
 3. Prefer **existing** conventions over new ones.
-4. **Backend:** place tests per repo layout; mock Prisma/repositories so **no real DB** runs.
+4. **Backend:** use the consolidated suite **`backend/src/tests/tests-iniciales.tests.ts`** for new/changed unit tests in this repo; mock Prisma/repositories so **no real DB** runs.
 5. **Frontend:** follow repo layout; mock network/API modules—**no live HTTP** to backend or third parties in unit tests.
 6. Each test: strict **Arrange → Act → Assert** (comments or clear blank lines).
 7. One top-level `describe` per unit under test (nested `describe` for cases is fine).
